@@ -1,6 +1,7 @@
 const complaintStorageKey = "campusCareComplaints";
 let currentLocation = "";
 let currentFileName = "";
+let toastTimer = null;
 
 // Local Storage helpers for complaint tickets.
 function getComplaints() {
@@ -309,6 +310,7 @@ function submitComplaint() {
   }
 
   if (!isValid) {
+    showToast("Please fill all the fields correctly.");
     return;
   }
 
@@ -522,6 +524,27 @@ function updateTimeline(status) {
   if (!status && timelineStatusText) {
     timelineStatusText.innerText = "Submit a complaint to start the timeline.";
   }
+}
+
+//toast notification
+function showToast(message) {
+  const toast = document.getElementById("toast");
+
+  if (!toast) return;
+
+  if (toastTimer) {
+    clearTimeout(toastTimer);
+  }
+
+  toast.innerText = message;
+
+  toast.classList.remove("hidden");
+  toast.classList.add("block");
+
+  toastTimer = setTimeout(function () {
+    toast.classList.add("hidden");
+    toast.classList.remove("block");
+  }, 4000);
 }
 
 function submitFeedback() {

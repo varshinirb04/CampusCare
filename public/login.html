@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusCare Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top_left,#dff6ff_0%,#b9ecff_42%,#e9fbff_100%)] font-sans text-white">
+  <main class="relative flex min-h-screen items-center justify-center px-5 py-10">
+    <div class="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(45deg,rgba(255,255,255,0.18)_1px,transparent_1px),linear-gradient(-45deg,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:32px_32px]"></div>
+
+    <section class="relative z-10 grid w-full max-w-4xl overflow-hidden rounded-[2rem] bg-[#14213d] p-5 shadow-2xl shadow-slate-400/50 md:grid-cols-[1fr_0.95fr] md:p-6">
+      <div class="flex flex-col justify-center px-4 py-8 sm:px-10">
+      <a href="index.html" class="mb-8 inline-block text-2xl font-black tracking-tight text-white">
+        CampusCare
+      </a>
+
+      <div id="loginRoleToggle" class="grid grid-cols-2 rounded-2xl bg-white/5 p-1 text-sm font-black">
+        <button id="studentToggleBtn" type="button" onclick="showStudentLogin()"
+          class="rounded-xl bg-sky-500 px-4 py-2 text-white">
+          Student
+        </button>
+        <button id="adminToggleBtn" type="button" onclick="showAdminLogin()"
+          class="rounded-xl px-4 py-2 text-slate-400">
+          Admin
+        </button>
+      </div>
+
+      <div id="studentLoginBox" class="mt-6">
+        <h1 class="text-center text-2xl font-black text-white">Student Login</h1>
+        <p class="mt-2 text-center text-xs font-semibold text-slate-400">Use your registered email and password.</p>
+
+        <input id="studentLoginEmail" type="email" placeholder="Student email"
+          class="mt-6 w-full rounded-full border border-white/25 bg-transparent px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 focus:border-sky-300" />
+
+        <input id="studentLoginPassword" type="password" placeholder="Student password"
+          class="mt-3 w-full rounded-full border border-white/25 bg-transparent px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 focus:border-sky-300" />
+
+        <p id="studentLoginError" class="mt-3 text-sm font-bold text-rose-300"></p>
+
+        <button onclick="studentLogin()"
+          class="mt-5 w-full rounded-full bg-sky-500 px-5 py-3 text-sm font-black text-white hover:bg-sky-400">
+          Login as Student
+        </button>
+
+        <p class="mt-4 text-center text-sm font-semibold text-slate-400">
+          No account?
+          <button type="button" onclick="showStudentRegister()" class="font-black text-white hover:text-sky-200">
+            Sign up
+          </button>
+        </p>
+      </div>
+
+      <div id="adminLoginBox" class="mt-6 hidden">
+        <h1 class="text-center text-2xl font-black text-white">Admin Login</h1>
+        <p class="mt-2 text-center text-xs font-semibold text-slate-400">Login to manage submitted complaints.</p>
+
+        <input id="adminEmail" type="email" placeholder="Admin email"
+          class="mt-6 w-full rounded-full border border-white/25 bg-transparent px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 focus:border-sky-300" />
+
+        <input id="adminPassword" type="password" placeholder="Admin password"
+          class="mt-3 w-full rounded-full border border-white/25 bg-transparent px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 focus:border-sky-300" />
+
+        <p id="adminLoginError" class="mt-3 text-sm font-bold text-rose-300"></p>
+
+        <button onclick="adminLogin()"
+          class="mt-5 w-full rounded-full bg-sky-500 px-5 py-3 text-sm font-black text-white hover:bg-sky-400">
+          Login as Admin
+        </button>
+
+        <p class="mt-4 text-center text-xs font-semibold text-slate-400">
+          Demo: admin@campuscare.com / admin123
+        </p>
+      </div>
+
+      <div id="studentRegisterBox" class="mt-6 hidden">
+        <h1 class="text-center text-2xl font-black text-white">Create Account</h1>
+        <p class="mt-2 text-center text-xs font-semibold text-slate-400">Register before raising complaints.</p>
+
+        <input id="registerName" type="text" placeholder="Student name"
+          class="mt-6 w-full rounded-full border border-white/25 bg-transparent px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 focus:border-sky-300" />
+
+        <input id="registerEmail" type="email" placeholder="Student email"
+          class="mt-3 w-full rounded-full border border-white/25 bg-transparent px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 focus:border-sky-300" />
+
+        <input id="registerPassword" type="password" placeholder="Password"
+          class="mt-3 w-full rounded-full border border-white/25 bg-transparent px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 focus:border-sky-300" />
+
+        <input id="registerConfirmPassword" type="password" placeholder="Confirm password"
+          class="mt-3 w-full rounded-full border border-white/25 bg-transparent px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 focus:border-sky-300" />
+
+        <p id="studentRegisterError" class="mt-3 text-sm font-bold text-rose-300"></p>
+
+        <button onclick="studentRegister()"
+          class="mt-5 w-full rounded-full bg-sky-500 px-5 py-3 text-sm font-black text-white hover:bg-sky-400">
+          Register Student
+        </button>
+
+        <p class="mt-4 text-center text-sm font-semibold text-slate-400">
+          Already have an account?
+          <button type="button" onclick="showStudentLogin()" class="font-black text-white hover:text-sky-200">
+            Login
+          </button>
+        </p>
+      </div>
+      </div>
+
+      <div class="relative hidden min-h-[32rem] overflow-hidden rounded-[1.5rem] md:block">
+        <img src="assets/christ_gate.jpg" alt="Christ University campus"
+          class="h-full w-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-br from-[#14213d]/35 via-[#14213d]/10 to-[#14213d]/60"></div>
+        <div class="absolute inset-x-6 bottom-6 rounded-2xl bg-black/35 p-5 backdrop-blur-sm">
+          <p class="text-xs font-black uppercase text-sky-100">Campus support</p>
+          <h2 class="mt-1 text-2xl font-black text-white">Track complaints with clarity.</h2>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

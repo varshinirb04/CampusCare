@@ -1,0 +1,24 @@
+{
+  "name": "campuscare",
+  "version": "1.0.0",
+  "description": "CampusCare is a responsive landing page created using **HTML5** and **Tailwind CSS**.   It represents a campus-based complaint management system where students can raise, track, and manage campus-related issues.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/varshinirb04/CampusCare.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/varshinirb04/CampusCare/issues"
+  },
+  "homepage": "https://github.com/varshinirb04/CampusCare#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "role": "admin",
+    "email": "admin@campuscare.com",
+    "password": "admin123"
+  },
+  {
+    "role": "student",
+    "name": "Varsha",
+    "email": "varsha@gmail.com",
+    "password": "varsha123"
+  }
+]
